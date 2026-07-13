@@ -92,6 +92,64 @@ nav{
     margin:0 auto;
 }
 
+.auth-container{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:48px 0;
+    min-height:calc(100vh - 120px);
+    text-align:left;
+}
+
+.auth-container form{
+    width:min(100%, 540px);
+    display:grid;
+    gap:18px;
+    background:rgba(17,23,53,0.96);
+    padding:32px;
+    border:1px solid rgba(255,255,255,0.12);
+    border-radius:16px;
+    box-shadow:0 22px 60px rgba(0,0,0,0.25);
+}
+
+.auth-container label{
+    font-size:16px;
+    color:#dbe4ff;
+    font-weight:700;
+}
+
+.auth-container input,
+.auth-container select{
+    width:100%;
+    padding:14px 16px;
+    border:1px solid rgba(255,255,255,0.18);
+    border-radius:12px;
+    background:#090f2a;
+    color:#f7f8ff;
+    font-size:16px;
+    outline:none;
+}
+
+.auth-container input:focus,
+.auth-container select:focus{
+    border-color:#7c7cff;
+    box-shadow:0 0 0 4px rgba(124,124,255,0.15);
+}
+
+.auth-container .btn{
+    width:100%;
+    padding:16px;
+    border-radius:12px;
+    font-size:18px;
+}
+
+.auth-container h2{
+    margin-bottom:24px;
+    text-align:center;
+    font-size:32px;
+}
+
 .back-link{
     display:inline-flex;
     margin-bottom:22px;

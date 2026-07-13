@@ -1,34 +1,46 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - Smart Learning</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
 </head>
 <body>
 
 <div class="login-box">
-
     <h1>Welcome Back</h1>
 
-    <form method="POST">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, msg in messages %}
+                <div class="alert alert-{{ category }}">{{ msg }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
 
+    <form method="POST" action="{{ url_for('login') }}" autocomplete="off" spellcheck="false">
+        <input type="text" name="fakeusernameremembered" style="display:none;" autocomplete="username">
+        <input type="password" name="fakepasswordremembered" style="display:none;" autocomplete="current-password">
         <div class="input-group">
-            <input type="email" name="email" placeholder="Email Address" required>
+            <input type="email" name="email" placeholder="Email Address" autocomplete="off" autocorrect="off" autocapitalize="none" required>
         </div>
 
         <div class="input-group">
-            <input type="password" name="password" placeholder="Password" required>
+            <input type="password" name="password" placeholder="Password" autocomplete="off" autocorrect="off" autocapitalize="none" required>
         </div>
 
         <button type="submit">Sign In</button>
-
     </form>
+
+    <div class="oauth-group">
+        <a class="google-btn" href="{{ url_for('login_google') }}">Sign in with Google</a>
+    </div>
 
     <p>
         New here?
-        <a href="/register">Create an account</a>
+        <a href="{{ url_for('register') }}">Create an account</a>
     </p>
-
 </div>
 
 </body>

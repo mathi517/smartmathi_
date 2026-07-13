@@ -55,9 +55,52 @@ button:hover{
     background:#9932cc;
 }
 
+.oauth-group{
+    margin-top:20px;
+    display:flex;
+    justify-content:center;
+}
+
+.google-btn{
+    display:inline-block;
+    width:100%;
+    text-align:center;
+    padding:12px;
+    border-radius:8px;
+    background:#4285F4;
+    color:white;
+    font-weight:600;
+    text-decoration:none;
+    border:1px solid rgba(255,255,255,0.18);
+}
+
+.google-btn:hover{
+    background:#357ae8;
+}
+
 p{
     text-align:center;
     margin-top:15px;
+}
+
+.alert{
+    padding:10px 12px;
+    border-radius:8px;
+    margin-bottom:15px;
+    font-size:14px;
+    text-align:center;
+}
+
+.alert-danger{
+    background:rgba(255,77,77,0.2);
+    color:#ffd6d6;
+    border:1px solid rgba(255,77,77,0.35);
+}
+
+.alert-success{
+    background:rgba(76,175,80,0.2);
+    color:#dff6e8;
+    border:1px solid rgba(76,175,80,0.35);
 }
 
 a{

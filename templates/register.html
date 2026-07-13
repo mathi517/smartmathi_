@@ -11,21 +11,30 @@
 
         <h1>Create Account</h1>
 
-        <form method="POST">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, msg in messages %}
+                    <div class="alert alert-{{ category }}">{{ msg }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
 
+        <form method="POST" autocomplete="off" spellcheck="false">
+            <input type="text" name="fakeusernameremembered" style="display:none;" autocomplete="username">
+            <input type="password" name="fakepasswordremembered" style="display:none;" autocomplete="new-password">
             <div class="input-group">
-                <label>Username</label>
-                <input type="text" name="username" placeholder="Enter username" required>
+                <label>Email Address</label>
+                <input type="email" name="email" placeholder="Enter email address" autocomplete="off" autocorrect="off" autocapitalize="none" required>
             </div>
 
             <div class="input-group">
-                <label>Email Address</label>
-                <input type="email" name="email" placeholder="Enter email address" required>
+                <label>Username</label>
+                <input type="text" name="username" placeholder="Enter username" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" required>
             </div>
 
             <div class="input-group">
                 <label>Password</label>
-                <input type="password" name="password" placeholder="Enter password" required>
+                <input type="password" name="password" placeholder="Enter password" autocomplete="new-password" required>
             </div>
 
             <button type="submit">Register</button>
@@ -34,7 +43,7 @@
 
         <p>
             Already have an account?
-            <a href="/login">Login here</a>
+            <a href="{{ url_for('login') }}">Sign in here</a>.
         </p>
 
     </div>

@@ -28,12 +28,6 @@
             <input type="text" name="username" value="{{ user.username }}" required>
             <label>Email Address</label>
             <input type="email" name="email" value="{{ user.email }}" required>
-            <label>Learning Style Framework Overrides</label>
-            <select name="learning_style">
-                <option value="Visual" {% if user.learning_style == 'Visual' %}selected{% endif %}>Visual Learner</option>
-                <option value="Read/Write" {% if user.learning_style == 'Read/Write' %}selected{% endif %}>Read / Write Learner</option>
-                <option value="Kinesthetic" {% if user.learning_style == 'Kinesthetic' %}selected{% endif %}>Kinesthetic Project Builder</option>
-            </select>
             <button type="submit" class="btn">Save Modifications</button>
         </form>
     </div>
